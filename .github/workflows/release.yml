@@ -385,11 +385,10 @@ jobs:
             **Let desktop apps access your microphone**. There is no auto-update on Windows
             yet; download a newer zip by hand.
 
-            **New in this release.** The dictionary now shows you what Murmur taught itself,
-            and lets you answer it. Spellings that sound alike are grouped into one row, so
-            `Supabase`, `Soopabase` and `SupaBase` no longer arrive as three separate
-            suggestions. Keep promotes a name, Ignore refuses it, and Fix… turns a mishearing
-            into a correction the engine stops making.
+            **New in this release.** Murmur comes to Windows: the zip above is the first
+            Windows download, with the speech model inside. On the Mac, **Set Up Murmur…** in
+            the menu bar walks through Accessibility, Microphone and a first dictation, and
+            each row lights as soon as that step is done.
         run: |
           printf '%s\n' "$NOTES" > /tmp/notes.md
           gh release create "$GITHUB_REF_NAME" "$ZIP" "$WIN_ZIP" "$APPCAST" \
