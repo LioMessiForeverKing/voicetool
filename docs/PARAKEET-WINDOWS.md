@@ -7,9 +7,9 @@ The app cannot transcribe until these files are on disk.
 
 This page is written to be followed by a person **or handed to a coding agent verbatim**.
 
-**Installed from `Murmur-windows-x64.zip` on a release? Skip this page.** The zip carries the
-v2 model in `models\parakeet-v2` beside the exe, where the app finds it. What follows is for a
-build from source.
+**Installed from `Murmur-windows-x64.zip` on a release? Skip the download steps.** The zip
+carries the v2 model in `models\parakeet-v2` beside the exe, where the app finds it. Memory and
+Troubleshooting below still apply.
 
 ---
 

@@ -19,11 +19,11 @@ menu bar walks through both of them and shows you when each one lands.
 
 To build it yourself instead, see [Quick start](#quick-start).
 
-**On Windows**, releases after 0.4.0 also carry `Murmur-windows-x64.zip`. Extract it, run
-`Murmur.App.exe`, and hold **Right Ctrl**. The speech model is inside the zip, which is why
-it is about 500 MB. The build is unsigned, so SmartScreen asks first, and Smart App Control
-blocks it outright. It has passed CI but has not yet been used on a real Windows PC; see
-[`windows/README.md`](windows/README.md).
+**On Windows**, releases after 0.4.0 also carry `Murmur-windows-x64.zip`. Extract it, open
+the `Murmur` folder, run `Murmur.App.exe`, and hold **Right Ctrl**. The speech model is
+inside the zip, which is why it is about 500 MB. The build is unsigned, so SmartScreen asks
+first, and Smart App Control blocks it outright. It has passed CI but has not yet been used
+on a real Windows PC; see [`windows/README.md`](windows/README.md).
 
 ### Updating
 
