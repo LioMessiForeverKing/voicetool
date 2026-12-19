@@ -94,8 +94,20 @@ public static class SelfTest
         var located = ParakeetTranscriber.Locate();
         Console.WriteLine($"  model: {located ?? "(not installed — expected on a clean runner)"}");
 
-        return Check("model search paths are absolute",
+        var failures = Check("model search paths are absolute",
             ParakeetTranscriber.DefaultSearchPaths().All(Path.IsPathRooted));
+        if (located is null) return failures;
+
+        var engine = new ParakeetTranscriber(located);
+        try
+        {
+            return failures + Check("found model loads",
+                engine.LoadAsync(CancellationToken.None).AsTask().GetAwaiter().GetResult());
+        }
+        finally
+        {
+            engine.DisposeAsync().AsTask().GetAwaiter().GetResult();
+        }
     }
 
     /// <summary>

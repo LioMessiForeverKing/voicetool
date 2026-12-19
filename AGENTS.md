@@ -22,7 +22,8 @@ whatever had focus. Two independent implementations:
 
 **The Windows app is complete but has never run on real hardware.** Every layer exists;
 CI builds it, runs 63 tests, publishes a single-file executable, launches it on Windows and
-confirms the platform layer loads and constructs. What has never happened is a person
+confirms the platform layer loads and constructs. Each release after 0.4.0 also attaches a Windows zip
+with the model inside, and loads that model on a runner first. What has never happened is a person
 holding the key and speaking into a microphone. Describe it that way — not as "working",
 not as "unfinished".
 
@@ -315,6 +316,11 @@ resolved by an explicit `AssemblyLoadContext` handler; and the published self-te
 this, because when it breaks the app starts perfectly and then does nothing at all when the
 key is pressed.
 
+**Ship the publish folder, never the exe alone.** That loose DLL is why. The CI artifact in
+`windows.yml` is the bare exe and is not something to hand anyone; the release zip is the
+whole folder, and `release.yml` self-tests a copy unzipped somewhere else, because the
+publish folder itself always has the DLL beside it and passes regardless.
+
 **Keep `Murmur.Platform.Windows` logic-free.** Anything living there is code CI cannot
 exercise. Retries, debouncing and device-change handling belong in the platform-neutral
 projects behind an interface — those target plain `net10.0`, so `CA1416` turns any accidental
@@ -376,8 +382,8 @@ lookahead, `\p{L}`, and `$1`–`$9` in replacements. Nothing else.
    does not open it.
 3. **Code signing on Windows.** That build is still unsigned for distribution, so users
    will meet SmartScreen. macOS releases are notarized — see README ▸ Releasing.
-4. **An installer** for Windows, and model download from inside the app rather than by
-   following `docs/PARAKEET-WINDOWS.md` by hand.
+4. **An installer** for Windows. The release zip carries the model, which is why it is
+   ~500 MB; the app still cannot download a model itself.
 5. **Auto-update on Windows.** macOS updates itself through Sparkle from 0.3.0 onward; the
    Windows build has no equivalent and is still downloaded by hand.
 

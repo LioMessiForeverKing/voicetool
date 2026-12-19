@@ -10,7 +10,7 @@ and learns the names you actually say. The LLM cleanup tier is optional and on-d
 
 ## Install
 
-**Requires macOS 26.** Grab the newest `.zip` from
+**Requires macOS 26.** Grab the newest `Murmur-<version>.zip` from
 [Releases](https://github.com/LioMessiForeverKing/voicetool/releases), unzip it, and drag
 **Murmur.app** into Applications. Releases are signed with a Developer ID and notarized by
 Apple, so it opens without a Gatekeeper warning — no `xattr` incantation, no right-click
@@ -18,6 +18,12 @@ Open. Then grant the two permissions below and hold **Right ⌥**. **Set Up Murm
 menu bar walks through both of them and shows you when each one lands.
 
 To build it yourself instead, see [Quick start](#quick-start).
+
+**On Windows**, releases after 0.4.0 also carry `Murmur-windows-x64.zip`. Extract it, open
+the `Murmur` folder, run `Murmur.App.exe`, and hold **Right Ctrl**. The speech model is
+inside the zip, which is why it is about 500 MB. The build is unsigned, so SmartScreen asks
+first, and Smart App Control blocks it outright. It has passed CI but has not yet been used
+on a real Windows PC; see [`windows/README.md`](windows/README.md).
 
 ### Updating
 
@@ -261,6 +267,11 @@ Developer ID, notarizes, staples, and publishes the `.zip` to Releases:
 ```bash
 git tag v0.1.0 && git push origin v0.1.0
 ```
+
+After 0.4.0 the same tag also attaches `Murmur-windows-x64.zip`: the published exe, its
+loose platform DLLs, and the Parakeet model at a pinned, hash-checked revision. A Windows
+job builds it first and self-tests an unzipped copy, and the macOS job waits for it, so a
+broken Windows zip holds the whole release back rather than shipping without it.
 
 The tag must match `CFBundleShortVersionString` in `Resources/Info.plist` or the workflow
 stops before signing anything. `workflow_dispatch` runs everything except the publish, so
