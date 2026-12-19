@@ -6,6 +6,10 @@ The Windows port of Murmur — push-to-talk dictation, on-device.
 > builds, tests and publishes a working single-file executable that starts and passes its
 > own self-test on Windows. What has *not* happened is a human holding the key and speaking
 > into a real microphone — see [Honesty](#honesty).
+>
+> **To try it,** download `Murmur-windows-x64.zip` from the newest
+> [release](https://github.com/LioMessiForeverKing/voicetool/releases), extract it and run
+> `Murmur.App.exe`. The speech model is already inside.
 
 ---
 
@@ -137,6 +141,10 @@ incremental build, so `-warnaserror` would pass on cached results and prove noth
 Avalonia UI. CI then publishes a self-contained ~116 MB executable, **runs it**, and the
 binary reports back that the dictionary works, the source-generated JSON round-trips, and
 the Windows platform layer loads and constructs out of the bundle.
+
+**Verified, on Windows, every release:** the same exe zipped with its DLLs and the model,
+unzipped elsewhere, and self-tested again. That run also loads the bundled Parakeet model,
+the only place CI loads it at all. It does not transcribe anything.
 
 **Verified on macOS, in ~0.5s:** the same 63 tests. The UI genuinely runs headless here,
 which is why bugs like a `Render` method mutating a property get caught while writing them

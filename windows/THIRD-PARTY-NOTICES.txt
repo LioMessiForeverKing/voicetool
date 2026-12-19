@@ -1,0 +1,10 @@
+Murmur for Windows ships with a speech model it did not make.
+
+NVIDIA Parakeet TDT 0.6B v2, by NVIDIA
+  Model card: https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2
+  Licence:    Creative Commons Attribution 4.0 International
+              https://creativecommons.org/licenses/by/4.0/
+
+Modified. The files in models\parakeet-v2 are not NVIDIA's original weights: they are the
+ONNX export, quantized to int8, published by the sherpa-onnx project at
+https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8

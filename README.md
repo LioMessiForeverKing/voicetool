@@ -19,6 +19,11 @@ menu bar walks through both of them and shows you when each one lands.
 
 To build it yourself instead, see [Quick start](#quick-start).
 
+**On Windows**, grab `Murmur-windows-x64.zip` from the same release, extract it, and run
+`Murmur.App.exe`, then hold **Right Ctrl**. The speech model is inside the zip, which is why it
+is about 700 MB. The build is unsigned, so SmartScreen asks first. It has passed CI but has
+not yet been used on a real Windows PC; see [`windows/README.md`](windows/README.md).
+
 ### Updating
 
 From **0.3.0** onward Murmur updates itself: it checks GitHub for a newer release, and
@@ -261,6 +266,11 @@ Developer ID, notarizes, staples, and publishes the `.zip` to Releases:
 ```bash
 git tag v0.1.0 && git push origin v0.1.0
 ```
+
+The same tag attaches `Murmur-windows-x64.zip`: the published exe, its loose platform DLLs,
+and the Parakeet model at a pinned, hash-checked revision. A Windows job builds it first and
+self-tests an unzipped copy, and the macOS job waits for it, so a broken Windows zip holds
+the whole release back rather than shipping without it.
 
 The tag must match `CFBundleShortVersionString` in `Resources/Info.plist` or the workflow
 stops before signing anything. `workflow_dispatch` runs everything except the publish, so
