@@ -385,8 +385,8 @@ jobs:
             **Let desktop apps access your microphone**. There is no auto-update on Windows
             yet; download a newer zip by hand.
 
-            **New in this release.** Murmur comes to Windows: the zip above is the first
-            Windows download, with the speech model inside. On the Mac, **Set Up Murmur…** in
+            **New in this release.** Murmur comes to Windows: the Windows zip below is its
+            first download, with the speech model inside. On the Mac, **Set Up Murmur…** in
             the menu bar walks through Accessibility, Microphone and a first dictation, and
             each row lights as soon as that step is done.
         run: |
