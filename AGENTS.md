@@ -383,7 +383,7 @@ lookahead, `\p{L}`, and `$1`–`$9` in replacements. Nothing else.
 3. **Code signing on Windows.** That build is still unsigned for distribution, so users
    will meet SmartScreen. macOS releases are notarized — see README ▸ Releasing.
 4. **An installer** for Windows. The release zip carries the model, which is why it is
-   ~700 MB; the app still cannot download a model itself.
+   ~500 MB; the app still cannot download a model itself.
 5. **Auto-update on Windows.** macOS updates itself through Sparkle from 0.3.0 onward; the
    Windows build has no equivalent and is still downloaded by hand.
 

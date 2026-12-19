@@ -351,7 +351,7 @@ jobs:
             **Windows.** Windows 10 or 11 on x64, with about 2 GB of free memory. This build
             has passed its automated checks but has not yet been tried on a real Windows PC.
 
-            1. Download `Murmur-windows-x64.zip` below. It is about 700 MB because the speech
+            1. Download `Murmur-windows-x64.zip` below. It is about 500 MB because the speech
                model is inside it, so nothing else needs downloading.
             2. Right-click it, choose **Extract All…**, and open the **Murmur** folder.
             3. Run **Murmur.App.exe**. The build is unsigned, so Windows usually shows
