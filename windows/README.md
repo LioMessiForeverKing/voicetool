@@ -7,7 +7,7 @@ The Windows port of Murmur — push-to-talk dictation, on-device.
 > own self-test on Windows. What has *not* happened is a human holding the key and speaking
 > into a real microphone — see [Honesty](#honesty).
 >
-> **To try it,** download `Murmur-windows-x64.zip` from the newest
+> **To try it,** download `Murmur-windows-x64.zip` from a
 > [release](https://github.com/LioMessiForeverKing/voicetool/releases), extract it and run
 > `Murmur.App.exe`. The speech model is already inside.
 

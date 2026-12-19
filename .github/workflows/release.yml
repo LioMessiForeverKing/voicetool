@@ -42,12 +42,16 @@ jobs:
         with:
           global-json-file: windows/global.json
 
+      # Publishing with a runtime builds the platform layer into a win-x64 folder, while
+      # Murmur.App.csproj copies it from the plain build's; windows.yml builds first too.
       - name: Publish the app
-        run: >
-          dotnet publish windows/src/Murmur.App/Murmur.App.csproj
-          --configuration Release --runtime win-x64 --self-contained true
-          -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
-          --output stage/Murmur
+        run: |
+          dotnet build windows/Murmur.sln --configuration Release
+          if ($LASTEXITCODE -ne 0) { throw "Build failed." }
+          dotnet publish windows/src/Murmur.App/Murmur.App.csproj `
+            --configuration Release --runtime win-x64 --self-contained true `
+            -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
+            --output stage/Murmur
 
       # Pinned to one revision and checked by hash: a truncated encoder does not fail the
       # download, it aborts the app at model load with a protobuf error.
@@ -350,8 +354,10 @@ jobs:
             1. Download `Murmur-windows-x64.zip` below. It is about 700 MB because the speech
                model is inside it, so nothing else needs downloading.
             2. Right-click it, choose **Extract All…**, and open the **Murmur** folder.
-            3. Run **Murmur.App.exe**. The build is unsigned, so Windows shows "Windows
-               protected your PC": choose **More info**, then **Run anyway**.
+            3. Run **Murmur.App.exe**. The build is unsigned, so Windows usually shows
+               "Windows protected your PC": choose **More info**, then **Run anyway**. With
+               Smart App Control turned on, Windows 11 blocks unsigned apps outright and
+               offers no way past.
             4. Click into any text box, hold **Right Ctrl**, talk, and let go.
 
             If nothing is typed, check Settings > Privacy & security > Microphone >
