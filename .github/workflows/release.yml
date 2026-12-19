@@ -71,7 +71,26 @@ jobs:
             $got = (Get-FileHash "$dir/$f" -Algorithm SHA256).Hash.ToLowerInvariant()
             if ($got -ne $expect[$f]) { throw "$f hashed $got, expected $($expect[$f])." }
           }
+
+      - name: Bundle the third-party notices
+        run: |
           Copy-Item windows/THIRD-PARTY-NOTICES.txt stage/Murmur/
+          $packages = (dotnet nuget locals global-packages --list) -replace '^global-packages:\s*', ''
+          $licences = @{
+            'dotnet'    = 'microsoft.netcore.app.runtime.win-x64/*/LICENSE.TXT',
+                          'microsoft.netcore.app.runtime.win-x64/*/THIRD-PARTY-NOTICES.TXT'
+            'skiasharp' = 'skiasharp.nativeassets.win32/*/LICENSE.txt',
+                          'skiasharp.nativeassets.win32/*/THIRD-PARTY-NOTICES.txt'
+            'angle'     = 'avalonia.angle.windows.natives/*/LICENSE'
+          }
+          foreach ($name in $licences.Keys) {
+            $dir = New-Item -ItemType Directory -Force "stage/Murmur/licences/$name"
+            foreach ($pattern in $licences[$name]) {
+              $found = @(Get-ChildItem (Join-Path $packages $pattern))
+              if ($found.Count -ne 1) { throw "Expected one file for $pattern, found $($found.Count)." }
+              Copy-Item $found[0] $dir
+            }
+          }
 
       # The platform layer and NAudio sit loose beside the exe, so the test runs on a copy
       # unzipped elsewhere: an archive missing them still passes inside the publish folder.
